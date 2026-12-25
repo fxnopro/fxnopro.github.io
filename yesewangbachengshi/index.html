@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜色网_城市夜生活指南_夜间出行资讯</title>
+<meta name="description" content="夜色网是专注城市夜间生活的内容与服务平台，提供夜游线路、夜市探店、演出资讯、夜拍指南与主理人访谈，帮你在夜里找到值得出门的方向。">
+<meta name="keywords" content="夜色网,城市夜生活,夜游线路,夜市,夜间出行">
+<meta name="theme-color" content="#10132a">
+<meta property="og:title" content="夜色网_城市夜生活指南_夜间出行资讯">
+<meta property="og:description" content="夜色网整理城市夜游线路、夜市摊位、演出场次与夜拍点位，让每一次夜晚出门都有具体方向。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.yesewang.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.yesewang.example/#org",
+      "name": "夜色网",
+      "url": "https://www.yesewang.example/",
+      "description": "夜色网是面向城市夜间生活的内容与服务平台，覆盖夜游线路、夜市、演出、夜拍与夜班从业者访谈。",
+      "foundingDate": "2019",
+      "slogan": "把城市的夜晚，写成一份可读的指南",
+      "areaServed": ["城市夜游", "夜市探访", "夜间演出", "夜间摄影"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.yesewang.example/#site",
+      "url": "https://www.yesewang.example/",
+      "name": "夜色网",
+      "inLanguage": "zh-CN",
+      "publisher": { "@id": "https://www.yesewang.example/#org" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.yesewang.example/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --night:#10132a;
+    --night-2:#151a36;
+    --card:rgba(255,255,255,.05);
+    --violet:#7c5cff;
+    --blue:#4f8dff;
+    --gold:#f7b955;
+    --text:#e9edf9;
+    --muted:#a2a9c7;
+    --line:rgba(255,255,255,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--night);
+    color:var(--text);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px;}
+  .wrap{width:min(90%,1160px);margin:0 auto;}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(16,19,42,.86);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;}
+  .logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.25rem;letter-spacing:.06em;}
+  .logo-mark{color:var(--gold);font-size:1.35rem;line-height:1;}
+  .primary-nav{display:flex;gap:1.6rem;}
+  .primary-nav a{font-size:.94rem;color:var(--muted);padding:.35rem 0;position:relative;transition:color .2s;}
+  .primary-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--violet),var(--gold));transition:right .25s ease;}
+  .primary-nav a:hover,.primary-nav a:focus-visible{color:#fff;}
+  .primary-nav a:hover::after,.primary-nav a:focus-visible::after{right:0;}
+  .nav-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:4px;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04);cursor:pointer;}
+  .nav-toggle span{display:block;width:18px;height:2px;background:var(--text);border-radius:2px;transition:transform .25s ease,opacity .2s ease;}
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;padding:4.4rem 0 3.6rem;
+    background:
+      radial-gradient(1100px 560px at 12% -12%,rgba(124,92,255,.38),transparent 62%),
+      radial-gradient(880px 480px at 92% 8%,rgba(247,185,85,.14),transparent 60%);
+  }
+  .hero-inner{display:grid;grid-template-columns:1.08fr .92fr;gap:2.6rem;align-items:center;}
+  .eyebrow{display:inline-block;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+  .hero h1{font-size:clamp(1.85rem,4.2vw,2.9rem);line-height:1.32;font-weight:800;letter-spacing:.01em;}
+  .hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--violet),var(--blue) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .lead{color:var(--muted);font-size:1rem;margin:1.1rem 0 1.7rem;max-width:38em;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;}
+  .btn{display:inline-flex;align-items:center;gap:.45rem;padding:.78rem 1.55rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease;}
+  .btn-primary{background:linear-gradient(115deg,var(--violet),var(--blue));color:#fff;box-shadow:0 16px 30px -18px rgba(124,92,255,.95);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 34px -16px rgba(124,92,255,.9);}
+  .btn-ghost{border:1px solid rgba(255,255,255,.22);color:#fff;}
+  .btn-ghost:hover{background:rgba(255,255,255,.09);transform:translateY(-2px);}
+  .hero-stats{list-style:none;display:flex;flex-wrap:wrap;gap:2.2rem;margin-top:2.2rem;}
+  .hero-stats li{display:flex;flex-direction:column;}
+  .hero-stats b{font-size:1.5rem;color:var(--gold);line-height:1.2;}
+  .hero-stats span{font-size:.84rem;color:var(--muted);}
+  .hero-photo{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 70px -40px rgba(0,0,0,.9);}
+  .hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+
+  /* ---------- Sections ---------- */
+  section{padding:3.6rem 0;}
+  .sec-head{max-width:720px;margin-bottom:2ournal}
+  .sec-head{max-width:720px;margin-bottom:2.2rem;}
+  .sec-tag{display:inline-block;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);}
+  .sec-head h2{font-size:clamp(1.5rem,2.6vw,2.05rem);line-height:1.35;margin:.5rem 0 .65rem;font-weight:800;}
+  .sec-head p{color:var(--muted);font-size:.96rem;}
+  .alt-bg{background:linear-gradient(180deg,rgba(124,92,255,.07),rgba(124,92,255,0));border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+  /* ---------- Intro cards ---------- */
+  .intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:1.6rem;}
+  .intro-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.35rem 1.4rem;transition:transform .28s ease,border-color .28s ease;}
+  .intro-card:hover{transform:translateY(-5px);border-color:rgba(247,185,85,.45);}
+  .intro-card h3{font-size:1.02rem;margin-bottom:.4rem;color:#fff;}
+  .intro-card p{font-size:.9rem;color:var(--muted);}
+
+  /* ---------- Filter ---------- */
+  .filter-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.6rem;}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+  .chip{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);padding:.44rem 1.05rem;border-radius:999px;font-size:.86rem;cursor:pointer;transition:all .2s ease;}
+  .chip:hover{color:#fff;border-color:rgba(255,255,255,.32);}
+  .chip.active{background:linear-gradient(115deg,var(--violet),var(--blue));color:#fff;border-color:transparent;box-shadow:0 12px 22px -14px rgba(124,92,255,.9);}
+  .search-box{display:flex;align-items:center;gap:.5rem;flex:1 1 250px;max-width:360px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:.5rem 1.1rem;transition:border-color .2s ease;}
+  .search-box:focus-within{border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,92,255,.16);}
+  .search-box input{flex:1;background:none;border:none;color:var(--text);font-size:.92rem;outline:none;min-width:0;}
+  .search-box input::placeholder{color:#7f86a6;}
+  .search-icon{color:var(--gold);font-size:.95rem;}
+  .filter-note{font-size:.86rem;color:var(--muted);margin-bottom:1.2rem;}
+
+  /* ---------- Route cards ---------- */
+  .route-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(278px,1fr));gap:1.4rem;}
+  .route-card{
+    display:flex;flex-direction:column;overflow:hidden;border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));
+    border:1px solid var(--line);
+    transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+  }
+  .route-card:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.55);box-shadow:0 28px 46px -30px rgba(124,92,255,.95);}
+  .card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0c0f24;}
+  .card-media img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease;}
+  .route-card:hover .card-media img{transform:scale(1.07);}
+  .badge{position:absolute;top:.8rem;left:.8rem;background:rgba(16,19,42,.82);border:1px solid rgba(247,185,85,.4);color:var(--gold);padding:.18rem .72rem;border-radius:999px;font-size:.75rem;letter-spacing:.05em;}
+  .card-body{padding:1.15rem 1.25rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+  .card-body h3{font-size:1.06rem;line-height:1.45;font-weight:700;}
+  .card-body p{font-size:.9rem;color:var(--muted);}
+  .card-meta{margin-top:auto;display:flex;align-items:center;gap:.6rem;padding-top:.75rem;}
+  .like,.fav{display:inline-flex;align-items:center;gap:.35rem;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:.3rem .82rem;font-size:.84rem;color:var(--muted);cursor:pointer;transition:all .2s ease;}
+  .like:hover,.fav:hover{color:#fff;border-color:rgba(255,255,255,.32);}
+  .like.active{color:#ff7290;border-color:rgba(255,114,144,.55);background:rgba(255,114,144,.13);}
+  .fav.active{color:var(--gold);border-color:rgba(247,185,85,.55);background:rgba(247,185,85,.13);}
+  .empty-state{margin-top:1.6rem;padding:2rem;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:.92rem;}
+
+  /* ---------- People ---------- */
+  .people-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:1.3rem;}
+  .person{display:flex;gap:1.05rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.35rem;transition:transform .28s ease,border-color .28s ease;}
+  .person:hover{transform:translateY(-5px);border-color:rgba(247,185,85,.42);}
+  .person img{width:70px;height:70px;flex:0 0 70px;border-radius:50%;object-fit:cover;border:2px solid rgba(247,185,85,.42);}
+  .person h3{font-size:1rem;font-weight:700;}
+  .person .role{display:block;font-size:.8rem;color:var(--gold);letter-spacing:.08em;margin-bottom:.4rem;}
+  .person p{font-size:.89rem;color:var(--muted);}
+
+  /* ---------- News ---------- */
+  .news-list{display:grid;gap:.85rem;}
+  .news-item{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:start;padding:1.05rem 1.25rem;border:1px solid var(--line);border-left:3px solid transparent;border-radius:14px;background:rgba(255,255,255,.035);transition:all .25s ease;}
+  .news-item:hover{border-left-color:var(--gold);background:rgba(255,255,255,.07);transform:translateX(4px);}
+  .news-date{font-size:.82rem;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.03em;white-space:nowrap;padding-top:.15rem;}
+  .news-item h3{font-size:.99rem;font-weight:700;margin-bottom:.25rem;}
+  .news-item p{font-size:.88rem;color:var(--muted);}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{display:grid;gap:.8rem;}
+  .faq-item{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035);overflow:hidden;transition:border-color .25s ease;}
+  .faq-item.open{border-color:rgba(124,92,255,.5);}
+  .faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;text-align:left;padding:1.05rem 1.25rem;background:none;border:none;color:var(--text);font-size:.98rem;font-weight:600;cursor:pointer;transition:color .2s ease;}
+  .faq-q:hover{color:var(--gold);}
+  .faq-icon{color:var(--gold);font-size:1.15rem;line-height:1;transition:transform .28s ease;flex:0 0 auto;}
+  .faq-item.open .faq-icon{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;}
+  .faq-item.open .faq-a{max-height:320px;}
+  .faq-a p{padding:0 1.25rem 1.15rem;font-size:.9rem;color:var(--muted);}
+
+  /* ---------- Footer ---------- */
+  .site-footer{border-top:1px solid var(--line);padding:2.9rem 0 1.6rem;background:linear-gradient(180deg,transparent,rgba(124,92,255,.1));}
+  .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2.2rem;}
+  .footer-brand .logo{font-size:1.15rem;margin-bottom:.7rem;}
+  .footer-brand p{font-size:.88rem;color:var(--muted);max-width:26em;}
+  .footer-col h3{font-size:.9rem;letter-spacing:.1em;color:var(--gold);margin-bottom:.8rem;font-weight:700;}
+  .footer-col ul{list-style:none;display:grid;gap:.5rem;}
+  .footer-col a,.footer-col span{font-size:.88rem;color:var(--muted);transition:color .2s ease;}
+  .footer-col a:hover{color:#fff;}
+  .footer-bottom{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;align-items:center;font-size:.82rem;color:#8b93b4;}
+  .copy-btn{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:.42rem 1.05rem;color:var(--text);font-size:.82rem;cursor:pointer;transition:all .2s ease;}
+  .copy-btn:hover{border-color:rgba(124,92,255,.6);color:#fff;transform:translateY(-1px);}
+
+  /* ---------- Fixed widgets ---------- */
+  .to-top{position:fixed;right:4%;bottom:1.6rem;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line);background:rgba(20,24,51,.92);color:#fff;font-size:1rem;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s ease;z-index:60;}
+  .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+  .to-top:hover{border-color:var(--gold);color:var(--gold);}
+  .toast{position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,18px);background:rgba(20,24,51,.96);border:1px solid rgba(124,92,255,.55);color:#fff;padding:.72rem 1.35rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:all .3s ease;z-index:80;max-width:86vw;text-align:center;}
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* ---------- Media Queries ---------- */
+  @media (max-width:1024px){
+    .hero{padding:3.4rem 0 3rem;}
+    .hero-inner{grid-template-columns:1fr;gap:2rem;}
+    .hero-photo{max-width:560px;}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:1.8rem;}
+    .footer-brand{grid-column:1/-1;}
+  }
+  @media (max-width:900px){
+    .nav-toggle{display:flex;}
+    .primary-nav{
+      position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+      background:#141833;border-bottom:1px solid var(--line);
+      padding:0 5%;max-height:0;overflow:hidden;
+      transition:max-height .32s ease,padding .32s ease;
+    }
+    .primary-nav.open{max-height:72vh;padding:.4rem 5% 1rem;box-shadow:0 24px 40px -28px rgba(0,0,0,.9);}
+    .primary-nav a{padding:.85rem 0;border-bottom:1px solid var(--line);font-size:.96rem;}
+    .primary-nav a:last-child{border-bottom:none;}
+    .primary-nav a::after{display:none;}
+  }
+  @media (max-width:768px){
+    section{padding:2.8rem 0;}
+    .hero{padding:2.6rem 0 2.4rem;}
+    .hero-stats{gap:1.4rem;}
+    .hero-stats b{font-size:1.28rem;}
+    .filter-bar{flex-direction:column;align-items:stretch;}
+    .search-box{max-width:none;}
+    .footer-grid{grid-template-columns:1fr;}
+    .news-item{grid-template-columns:1fr;gap:.4rem;}
+    .person{flex-direction:column;align-items:flex-start;}
+    .btn{width:100%;justify-content:center;}
+    .hero-actions{flex-direction:column;}
+    .footer-bottom{flex-direction:column;align-items:flex-start;}
+  }
+  @media (max-width:480px){
+    .route-grid{grid-template-columns:1fr;}
+    .intro-grid{grid-template-columns:1fr;}
+    .people-grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="夜色网首页">
+      <span class="logo-mark" aria-hidden="true">☾</span>
+      <span class="logo-text">夜色网</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="primary-nav" id="primaryNav" aria-label="主导航">
+      <a href="#shiye">夜色视野</a>
+      <a href="#luxian">夜游线路</a>
+      <a href="#renwu">夜色人物</a>
+      <a href="#zixun">夜讯速览</a>
+      <a href="#wenda">常见问答</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">城市夜间生活观察 · 自 2019</p>
+        <h1 id="hero-title"><em>夜色网</em>：把城市的夜晚，写成一份可读的指南</h1>
+        <p class="lead">夜色网从 2019 年开始走夜路：我们记录哪一盏灯几点熄灭，哪一条街在凌晨仍然有热气，哪一场演出值得你错过末班车。这里有可查的路线、可核对的摊位名单、可预约的带队行程，也有夜班里真实的人。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#luxian">浏览夜游线路</a>
+          <a class="btn btn-ghost" href="#renwu">看看夜色人物</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>128</b><span>条已实测夜游线路</span></li>
+          <li><b>46</b><span>位签约夜色主理人</span></li>
+          <li><b>9</b><span>座持续更新的城市</span></li>
+          <li><b>320</b><span>条夜间出行资讯</span></li>
+        </ul>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=60" alt="城市夜色中的高楼灯光与江面倒影" width="900" height="675" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section id="shiye" class="alt-bg" aria-labelledby="shiye-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Night Vision</span>
+        <h2 id="shiye-title">夜色视野：我们只写走到现场之后的事</h2>
+        <p>夜色网的内容团队常驻在江边、夜市和剧场后台。所有线路都由编辑在夜间实地走完，标注出入口、照明情况、末班车时间与可拍摄点位；所有摊位名单由摊主自行确认后再发布。</p>
+      </div>
+      <div class="intro-grid">
+        <article class="intro-card">
+          <h3>实测优先</h3>
+          <p>每条线路至少走两遍：一次在工作日，一次在周末。人流峰值与闭灯时间会分别标注。</p>
+        </article>
+        <article class="intro-card">
+          <h3>夜间安全提示</h3>
+          <p>照明不足路段、施工围挡、末班公交时刻统一写在详情页顶部，不做隐藏。</p>
+        </article>
+        <article class="intro-card">
+          <h3>长效更新</h3>
+          <p>冬季版与夏季版线路分开维护，季节切换前两周，夜色网会集中替换失效路线。</p>
+        </article>
+        <article class="intro-card">
+          <h3>开放投稿</h3>
+          <p>夜拍作品、夜市探店、主理人故事都欢迎投稿，采用后署投稿人名字并回寄样片。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="luxian" aria-labelledby="luxian-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Routes</span>
+        <h2 id="luxian-title">夜游线路：六条可以直接出门的路线</h2>
+        <p>按你的夜晚类型筛选：想走路、想吃夜宵、想看演出、想拍长曝光，还是只想安静读几页书。点击标签筛选，或在搜索框输入关键词。</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="chips" role="group" aria-label="线路类型筛选">
+          <button class="chip active" data-cat="all" type="button">全部</button>
+          <button class="chip" data-cat="yeyou" type="button">夜游</button>
+          <button class="chip" data-cat="yeshi" type="button">夜市</button>
+          <button class="chip" data-cat="yanchu" type="button">演出</button>
+          <button class="chip" data-cat="sheying" type="button">夜拍</button>
+          <button class="chip" data-cat="yedu" type="button">夜读</button>
+        </div>
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="routeSearch" type="search" placeholder="搜索线路：夜跑、糖水、即兴、天台…" aria-label="搜索夜游线路">
+        </div>
+      </div>
+
+      <p class="filter-note" id="filterNote" role="status" aria-live="polite">当前显示 6 条线路。</p>
+
+      <div class="route-grid" id="routeGrid">
+
+        <article class="route-card" data-cat="yeyou" data-title="江畔夜游 灯影步道 夜跑" data-desc="滨江步道 灯带 慢跑 长曝光 灯塔广场">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=60" alt="滨江步道夜景灯带与远处城市灯光" width="800" height="500" loading="lazy">
+            <span class="badge">夜游</span>
+          </div>
+          <div class="card-body">
+            <h3>江畔夜游 · 灯影步道 5 公里</h3>
+            <p>从旧桥头到灯塔广场，全程 5 公里的滨江步道在入夜后换上灯带。20:30 以后人流回落，适合慢跑与长曝光拍摄。</p>
+            <div class="card-meta">
+              <button class="like" type="button" data-like aria-pressed="false"><span aria-hidden="true">♥</span><span class="count">128</span></button>
+              <button class="fav" type="button" data-fav aria-pressed="false"><span aria-hidden="true">☆</span><span class="fav-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="route-card" data-cat="yeshi" data-title="老城夜市 食味 三小时 糖水 炭烤" data-desc="夜市 摊位 出摊时间 豆花 生蚝">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=60" alt="夜市摊位上热气腾腾的烧烤与小吃" width="800" height="500" loading="lazy">
+            <span class="badge">夜市</span>
+          </div>
+          <div class="card-body">
+            <h3>老城夜市 · 食味三小时</h3>
+            <p>三十七个摊位，从炭烤生蚝到糖水豆花。编辑按出摊时间排好顺序，跟着走不容易撑，也不会错过收摊前最后一批。</p>
+            <div class="card-meta">
+              <button class="like" type="button" data-like aria-pressed="false"><span aria-hidden="true">♥</span><span class="count">96</span></button>
+              <button class="fav" type="button" data-fav aria-pressed="false"><span aria-hidden="true">☆</span><span class="fav-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="route-card" data-cat="yanchu" data-title="午夜小剧场 即兴喜剧 演出" data-desc="小剧场 即兴喜剧 开票 座位">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=60" alt="午夜小剧场舞台灯光下的现场演出" width="800" height="500" loading="lazy">
+            <span class="badge">演出</span>
+          </div>
+          <div class="card-body">
+            <h3>午夜小剧场 · 即兴喜剧场</h3>
+            <p>每周五、周六 23:00 开场，一百二十个座位。演员只凭观众给的三个词演完全场，散场时刚好赶上夜班公交。</p>
+            <div class="card-meta">
+              <button class="like" type="button" data-like aria-pressed="false"><span aria-hidden="true">♥</span><span class="count">74</span></button>
+              <button class="fav" type="button" data-fav aria-pressed="false"><span aria-hidden="true">☆</span><span class="fav-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="route-card" data-cat="sheying" data-title="天台观星 城市天际线 夜拍" data-desc="天台 三脚架 云量 光害 天际线">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=60" alt="夜间天台视角的城市天际线与灯光" width="800" height="500" loading="lazy">
+            <span class="badge">夜拍</span>
+          </div>
+          <div class="card-body">
+            <h3>天台观星 · 城市天际线</h3>
+            <p>城郊三层天台，避开主城区光害。带三脚架出门前先看当日云量提示，晴夜可同时拍下星河与楼群轮廓。</p>
+            <div class="card-meta">
+              <button class="like" type="button" data-like aria-pressed="false"><span aria-hidden="true">♥</span><span class="count">213</span></button>
+              <button class="fav" type="button" data-fav aria-pressed="false"><span aria-hidden="true">☆</span><span class="fav-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="route-card" data-cat="yedu" data-title="深夜书房 不打烊 书店 夜读" data-desc="书店 冷萃 靠窗座位 凌晨 预约">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=60" alt="深夜书店里亮着暖灯的书架与阅读桌" width="800" height="500" loading="lazy">
+            <span class="badge">夜读</span>
+          </div>
+          <div class="card-body">
+            <h3>深夜书房 · 不打烊的十二张桌子</h3>
+            <p>凌晨一点仍亮着灯的书店，靠窗十二张桌子可提前预约。点一杯冷萃坐下，读到打烊也没人催。</p>
+            <div class="card-meta">
+              <button class="like" type="button" data-like aria-pressed="false"><span aria-hidden="true">♥</span><span class="count">58</span></button>
+              <button class="fav" type="button" data-fav aria-pressed="false"><span aria-hidden="true">☆</span><span class="fav-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="route-card" data-cat="yeshi" data-title="通宵市集 手作 摊主名单 市集" data-desc="通宵市集 手作 摊位图 出摊名单">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1470004914212-05527e49370b?auto=format&fit=crop&w=800&q=60" alt="夜里亮着串灯的露天市集与手作摊位" width="800" height="500" loading="lazy">
+            <span class="badge">市集</span>
+          </div>
+          <div class="card-body">
+            <h3>通宵市集 · 手作摊主名单</h3>
+            <p>每月最后一个周六开市到天亮，四十六位手作摊主轮换。夜色网整理了当月出摊名单与摊位平面图。</p>
+            <div class="card-meta">
+              <button class="like" type="button" data-like aria-pressed="false"><span aria-hidden="true">♥</span><span class="count">147</span></button>
+              <button class="fav" type="button" data-fav aria-pressed="false"><span aria-hidden="true">☆</span><span class="fav-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        没有匹配的夜游线路。试试更短的关键词，或点击「全部」查看完整列表。
+      </div>
+    </div>
+  </section>
+
+  <section id="renwu" class="alt-bg" aria-labelledby="renwu-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">People</span>
+        <h2 id="renwu-title">夜色人物：把凌晨过成日常的三个人</h2>
+        <p>城市的夜晚靠一批人维持运转。夜色网每月与他们聊一次，记录线路之外的部分。</p>
+      </div>
+      <div class="people-grid">
+        <article class="person">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=240&q=60" alt="夜色网签约夜游领队周予安夜间的半身照" width="240" height="240" loading="lazy">
+          <div>
+            <h3>周予安</h3>
+            <span class="role">夜色网签约夜游领队</span>
+            <p>带队第七年，我记住的不是路线，是每个路口的红灯有多长。累计带过 400 场夜游，最擅长把陌生人的沉默走成聊天。</p>
+          </div>
+        </article>
+        <article class="person">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=60" alt="夜班调度员林昭和在调度台前的工作照" width="240" height="240" loading="lazy">
+          <div>
+            <h3>林昭和</h3>
+            <span class="role">夜班调度员 · 专栏作者</span>
+            <p>凌晨三点最容易出事，也最容易遇到善意。她在夜色网夜讯栏目连载《调度台日记》，写下过一个城市的深夜秩序。</p>
+          </div>
+        </article>
+        <article class="person">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=60" alt="夜间摄影师苏见微手拿相机的夜间人像" width="240" height="240" loading="lazy">
+          <div>
+            <h3>苏见微</h3>
+            <span class="role">夜间摄影师 · 摄影专栏</span>
+            <p>城市的夜不是黑的，是蓝的、橙的、湿的。专拍雨后街面反光，夜色网摄影专栏里的点位图大多由她踩出来。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="zixun" aria-labelledby="zixun-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Night News</span>
+        <h2 id="zixun-title">夜讯速览：本月值得留意的四条变化</h2>
+        <p>线路封闭、摊位延时、演出加场、天气提示，都会在这里先更新一遍。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <span class="news-date">2026.12.18</span>
+          <div>
+            <h3>冬季夜游线路更新：滨江步道东段封闭维护</h3>
+            <p>东段围挡预计持续三周，夜色网已替换三条替代路线，并重新标注了沿途照明与出口位置。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <span class="news-date">2026.12.12</span>
+          <div>
+            <h3>老城夜市试延时：营业至凌晨 1:30</h3>
+            <p>新增 8 个临时摊位，主要集中在糖水与热食区，摊主名单已在夜市线路页同步。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <span class="news-date">2026.12.05</span>
+          <div>
+            <h3>午夜小剧场加场：即兴喜剧新增周三场</h3>
+            <p>开票时间统一为每周一 20:00，夜色网读者可优先查看剩余座位提示。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <span class="news-date">2026.11.27</span>
+          <div>
+            <h3>夜拍提示：本月云量偏低，观星窗口增多</h3>
+            <p>天台观星点预计有 9 个可拍摄夜晚，建议携带三脚架与保暖外套，注意天台护栏提示。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="wenda" aria-labelledby="wenda-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2 id="wenda-title">常见问答：出发前你可能想确认的事</h2>
+        <p>点击问题即可展开答案。还有疑问，可在页脚复制页面链接后发给夜色网编辑部。</p>
+      </div>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>夜色网的内容多久更新一次？</span>
+            <span class="faq-icon" aria-hidden="true">＋</span>
+          </button>
+          <div class="faq-a"><p>夜讯栏目每个工作日上午更新；线路库随季节调整，冬季版在每年 11 月发布，夏季版在 5 月发布，失效路线会被当场替换。</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>夜游线路需要提前报名吗？</span>
+            <span class="faq-icon" aria-hidden="true">＋</span>
+          </button>
+          <div class="faq-a"><p>标注「开放」的线路可直接前往，无需报名；标注「带队」的线路需提前一天预约，每场人数控制在 20 人以内，满员后自动关闭。</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>夜市摊位名单准确吗？</span>
+            <span class="faq-icon" aria-hidden="true">＋</span>
+          </button>
+          <div class="faq-a"><p>名单由摊主自行确认后再发布，遇雨天部分摊位会临时取消。建议出发前查看夜市线路页的当日更新提示，避免白跑一趟。</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>可以加入夜色网投稿吗？</span>
+            <span class="faq-icon" aria-hidden="true">＋</span>
+          </button>
+          <div class="faq-a"><p>欢迎投稿。夜拍作品、夜市探店、主理人故事均可，采用后会署上投稿人名字并回寄样片；涉及具体摊位与店家的内容需先取得对方同意。</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>夜间出行有哪些基础提醒？</span>
+            <span class="faq-icon" aria-hidden="true">＋</span>
+          </button>
+          <div class="faq-a"><p>结伴而行、留意末班车时间、避开照明不足路段。这些提示在每条线路详情页顶部都有标注，带队行程中领队会再次提醒。</p></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">☾</span><span>夜色网</span></a>
+        <p>夜色网持续整理城市夜游线路、夜市摊位、演出场次与夜拍点位，让每一次夜晚出门都有具体方向。所有内容实地走访，先走一遍，再写一句。</p>
+      </div>
+      <div class="footer-col">
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#shiye">夜色视野</a></li>
+          <li><a href="#luxian">夜游线路</a></li>
+          <li><a href="#renwu">夜色人物</a></li>
+          <li><a href="#zixun">夜讯速览</a></li>
+          <li><a href="#wenda">常见问答</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>联系与版权</h3>
+        <ul>
+          <li><span>投稿邮箱：night@yesewang.example</span></li>
+          <li><span>线路纠错：feedback@yesewang.example</span></li>
+          <li><span>更新节奏：工作日每日更新</span></li>
+          <li><span>内容版权归夜色网所有</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 夜色网 · 城市夜间生活内容与服务</span>
+      <button class="copy-btn" type="button" id="copyLink">复制页面链接</button>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" type="button" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var primaryNav = document.getElementById('primaryNav');
+
+  navToggle.addEventListener('click', function(){
+    var open = primaryNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  primaryNav.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', function(){
+      primaryNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ---------- 标签筛选 + 搜索 ---------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.route-card'));
+  var searchInput = document.getElementById('routeSearch');
+  var filterNote = document.getElementById('filterNote');
+  var emptyState = document.getElementById('emptyState');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+
+    cards.forEach(function(card){
+      var catOk = (activeCat === 'all') || (card.dataset.cat === activeCat);
+      var haystack = ((card.dataset.title || '') + ' ' + (card.dataset.desc || '') + ' ' +
+                      (card.querySelector('h3') ? card.querySelector('h3').textContent : '') + ' ' +
+                      (card.querySelector('p') ? card.querySelector('p').textContent : '')).toLowerCase();
+      var qOk = q === '' || haystack.indexOf(q) !== -1;
+      var show = catOk && qOk;
+      card.hidden = !show;
+      if (show) { visible++; }
+    });
+
+    emptyState.hidden = visible !== 0;
+    filterNote.textContent = q
+      ? '搜索「' + searchInput.value.trim() + '」，匹配到 ' + visible + ' 条线路。'
+      : '当前显示 ' + visible + ' 条线路。';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 120);
+  });
+
+  applyFilter();
+
+  /* ---------- 点赞数变化 ---------- */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var counter = btn.querySelector('.count');
+      var current = parseInt(counter.textContent, 10) || 0;
+      var active = btn.classList.toggle('active');
+      counter.textContent = active ? (current + 1) : (current - 1);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- 收藏状态切换 ---------- */
+  document.querySelectorAll('[data-fav]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var active = btn.classList.toggle('active');
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      var label = btn.querySelector('.fav-label');
+      var star = btn.querySelector('span[aria-hidden="true"]');
+      if (label) { label.textContent = active ? '已收藏' : '收藏'; }
+      if (star) { star.textContent = active ? '★' : '☆'; }
+      if (active) { showToast('已加入你的夜色清单'); }
+    });
+  });
+
+  /* ---------- FAQ 展开折叠 ---------- */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- 复制链接 Toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast(message){
+    toastEl.textContent = message;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toastEl.classList.remove('show');
+    }, 2200);
+  }
+
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，可以分享给同行的夜行动物');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+
+  function fallbackCopy(text){
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      document.execCommand('copy');
+      showToast('页面链接已复制，可以分享给同行的夜行动物');
+    } catch (e) {
+      showToast('复制失败，请手动复制地址栏链接');
+    }
+    document.body.removeChild(area);
+  }
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  var ticking = false;
+
+  function toggleToTop(){
+    if (window.scrollY > 420) {
+      toTop.classList.add('show');
+    } else {
+      toTop.classList.remove('show');
+    }
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function(){
+    if (!ticking) {
+      window.requestAnimationFrame(toggleToTop);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  toggleToTop();
+})();
+</script>
+</body>
+</html>
